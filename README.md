@@ -37,7 +37,7 @@ a local Whisper server.
 ## What it does
 
 - **Dictation (STT)** — mic button in the composer; the transcription is
-  inserted into the prompt.
+  inserted into the prompt, including the Home / new-session draft composer.
   - **OpenRouter** — 30+ transcription models.
   - **Groq** — `whisper-large-v3-turbo` / `whisper-large-v3`.
   - **Local** — any OpenAI-compatible server (`faster-whisper-server`,
@@ -137,7 +137,7 @@ Press **Esc** anywhere to cancel a recording or stop the read-aloud.
 npm install
 npm run build        # dist/gui-experimental.cjs
 npm run typecheck
-npm test             # splitForSpeech / cleanForSpeech
+npm test             # splitForSpeech / cleanForSpeech + dictation delivery
 npx --yes tsx tests/smoke.mjs
 ```
 
