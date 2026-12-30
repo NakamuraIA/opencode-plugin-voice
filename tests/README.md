@@ -17,6 +17,7 @@ extensionless specifiers) need `tsx`; plain `node` only resolves the pure ones.
 | Script | What it checks |
 |---|---|
 | `split-smoke.mjs` | `splitForSpeech` / `cleanForSpeech` (no network) |
+| `dictation-delivery.mjs` | Home/draft dictation delivery (jsdom) |
 | `single-e2e.mjs` | one synthesis through `src/tts.ts` |
 | `mp3-probe.mjs` | Edge TTS returns a valid MP3 |
 | `stream-probe.mjs` | Edge TTS streaming chunks |

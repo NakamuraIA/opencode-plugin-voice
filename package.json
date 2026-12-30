@@ -41,7 +41,7 @@
     "build": "vite build",
     "watch": "vite build --watch",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types tests/split-smoke.mjs",
+    "test": "node --experimental-strip-types tests/split-smoke.mjs && npx --yes tsx tests/dictation-delivery.mjs",
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
@@ -49,7 +49,9 @@
     "msedge-tts": "^2.1.1"
   },
   "devDependencies": {
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^24.0.0",
+    "jsdom": "^31.3.0",
     "solid-js": "^1.9.0",
     "typescript": "^5.8.2",
     "vite": "^7.0.0",

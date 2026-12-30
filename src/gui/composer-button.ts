@@ -1,6 +1,7 @@
 import { createSignal } from "solid-js"
 import type { Context } from "@opencode/plugin/gui"
 import { transcribe as transcribeRpc } from "./client"
+import { deliverTranscript } from "./dictation-delivery"
 import { Recorder, toBase64 } from "./recorder"
 
 // The microphone button that lives inside the app's composer (like the
@@ -223,18 +224,14 @@ async function finishDictation(ctx: Context): Promise<void> {
   if (time) time.style.opacity = "0.5"
   try {
     const result = await recorder.stop()
-    const screen = ctx.screen.current()
-    if (!screen) {
-      ctx.toast.show({ title: "No session is on screen", variant: "error" })
-      return
-    }
+    // Transcribe even on Home / a new-session draft: `screen.current()` is
+    // undefined there, and returning early used to drop the recording.
     const { text } = await transcribeRpc(ctx, toBase64(result.audio), result.format)
     if (!text.trim()) {
       ctx.toast.show({ title: "Didn't catch anything — try again" })
       return
     }
-    screen.composer.insert(text)
-    screen.composer.focus()
+    await deliverTranscript(ctx, text)
   } catch (error) {
     ctx.toast.show({
       title: `Transcription failed: ${error instanceof Error ? error.message : String(error)}`,

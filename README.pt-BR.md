@@ -37,7 +37,7 @@ chave OpenRouter/Groq ou de um servidor Whisper local.
 ## O que ele faz
 
 - **Ditado (STT)** — botão de microfone no composer; a transcrição entra no
-  prompt.
+  prompt, inclusive no composer da Home / rascunho de sessão nova.
   - **OpenRouter** — 30+ modelos de transcrição.
   - **Groq** — `whisper-large-v3-turbo` / `whisper-large-v3`.
   - **Local** — qualquer servidor compatível com OpenAI
